@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bring Light Home</title>
+<meta name="description" content="A night-time puzzle on a Lagos street: turn the cables, share out the power, and light every house.">
+<meta name="theme-color" content="#0B1426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1426'/%3E%3Cpath d='M9 16h7v-7' stroke='%23FFD166' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='21' r='5' fill='%23FFD166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <button class="ghost" id="btn-levels" aria-label="Choose a level">☰ <span class="hide-sm">Levels</span></button>
+    <div class="title">
+      <div class="lvl" id="lvl-name">Bring Light Home</div>
+      <div class="sub" id="lvl-sub"></div>
+    </div>
+    <div class="right">
+      <button class="ghost" id="btn-sound" aria-pressed="true" aria-label="Sound on">🔊</button>
+      <button class="ghost" id="btn-restart" aria-label="Restart level">↺ <span class="hide-sm">Restart</span></button>
+    </div>
+  </header>
+
+  <section class="stage">
+    <div class="board-wrap"><canvas id="board" tabindex="0" aria-label="Puzzle board"></canvas></div>
+    <p class="story" id="story" aria-live="polite"></p>
+  </section>
+
+  <footer class="hud">
+    <div class="meter" aria-live="polite"><span id="lit">0</span>/<span id="total">0</span> houses lit</div>
+    <div class="meter"><span id="moves">0</span> turns · par <span id="par">0</span></div>
+  </footer>
+
+  <div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+    <div class="card">
+      <div class="kicker">A Lagos night puzzle</div>
+      <h1 id="intro-h">Bring Light Home</h1>
+      <p>The power is back, but the cables on the street are all turned the wrong way.</p>
+      <ul class="rules">
+        <li><b>Tap a tile</b> to turn it. Right-click or <kbd>Shift</kbd> turns it back.</li>
+        <li><b>Every house</b> needs a cable from a transformer.</li>
+        <li><b>The number</b> on a transformer is how many houses it can carry. More, and it trips.</li>
+        <li><b>Never join</b> two transformers, and leave <b>no loose cable ends</b>.</li>
+      </ul>
+      <p class="small">Keyboard: arrow keys move, <kbd>Space</kbd> turns, <kbd>R</kbd> restarts, <kbd>M</kbd> sound.</p>
+      <button class="primary" id="btn-start">Start the night</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="win" role="dialog" aria-modal="true" aria-labelledby="win-h">
+    <div class="card">
+      <div class="stars" id="stars" aria-label=""></div>
+      <h2 id="win-h">Light don come!</h2>
+      <p id="win-text"></p>
+      <div class="row">
+        <button class="ghost" id="btn-again">Play again</button>
+        <button class="primary" id="btn-next">Next street →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="levels" role="dialog" aria-modal="true" aria-labelledby="levels-h">
+    <div class="card wide">
+      <h2 id="levels-h">The streets</h2>
+      <div class="grid" id="level-grid"></div>
+      <button class="ghost" id="btn-close-levels">Close</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
